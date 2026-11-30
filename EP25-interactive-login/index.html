@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>Shy Login</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="scene">
+    <div class="crew"
+      aria-hidden="true">
+      <div class="blob"><i></i></div>
+      <div class="pill"><i></i></div>
+      <div class="star">
+        <svg viewBox="0 0 100 100">
+          <path d="M50 10 63 36 92 40
+            71 61 76 90 50 76 24 90
+            29 61 8 40 37 36Z" />
+        </svg>
+        <i></i></div>
+    </div>
+    <form class="card">
+      <h1>Welcome back</h1>
+      <p>Log in to your studio.</p>
+      <label for="email">
+        Email</label>
+      <input id="email" type="email"
+        data-mood="email"
+        placeholder=
+          "hello@yasirkareem.com"
+        autocomplete="off" />
+      <label for="password">
+        Password</label>
+      <div class="field">
+        <input id="password"
+          type="password"
+          data-mood="password"
+          autocomplete="off" />
+        <button type="button"
+          class="show"
+          data-mood="password"
+          aria-label="Show password"
+          aria-pressed="false"
+          data-swap="Hide">
+          Show</button>
+      </div>
+      <button class="login">
+        Log in</button>
+      <p class="note" hidden>
+        Demo only: nothing is sent.
+      </p>
+    </form>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

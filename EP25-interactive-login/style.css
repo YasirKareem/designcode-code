@@ -1,0 +1,194 @@
+/* Starter: page, card and form */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: #f4f2ee;
+  color: #1f2433;
+  font-family: system-ui, sans-serif;
+}
+.scene {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px;
+}
+.card {
+  width: 320px;
+  max-width: 100%;
+  display: grid;
+  gap: 8px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px #1f24330d,
+    0 18px 40px -24px #1f243340;
+}
+h1 { margin: 0; font-size: 22px; }
+.card p {
+  margin: 0 0 6px;
+  color: #6b7080;
+  font-size: 14px;
+}
+label {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e4e1db;
+  border-radius: 12px;
+  font: 15px system-ui, sans-serif;
+  color: inherit;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px #8b5cf622;
+}
+.field { position: relative; }
+.field input {
+  padding-inline-end: 68px;
+}
+.show, .login {
+  border: 0;
+  font: 600 13px system-ui;
+  cursor: pointer;
+}
+.show {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-end: 6px;
+  min-width: 54px;
+  border-radius: 8px;
+  background: #f1edfe;
+  color: #6d45e0;
+}
+.login {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #1f2433;
+  color: #fff;
+  font-size: 15px;
+}
+.card .note {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+}
+:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* Starter: where each pal stands */
+.crew {
+  position: relative;
+  width: 280px;
+  height: 220px;
+}
+.crew > div {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  rotate: var(--tilt, 0deg);
+  transition: rotate .5s ease,
+    --open .25s ease;
+}
+.blob {
+  left: 0;
+  width: 170px;
+  height: 112px;
+  --face: 40%;
+}
+.pill {
+  left: 112px;
+  width: 84px;
+  height: 196px;
+  --face: 15%;
+}
+.star {
+  left: 150px;
+  bottom: -6px;
+  width: 130px;
+  --face: 42%;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+/* Starter: eyes, moved by main.js */
+.crew i {
+  position: absolute;
+  top: var(--face);
+  left: 50%;
+  width: 46px;
+  height: 18px;
+  translate:
+    calc(var(--fx, 0px) - 50%)
+    var(--fy, 0px);
+  animation: blink 5s infinite;
+}
+.pill i { animation-delay: -1.6s; }
+.star i { animation-delay: -3.1s; }
+.crew i::before, .crew i::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at
+      calc(50% + var(--lx, 0px))
+      calc(50% + var(--ly, 0px)),
+    #1f2433 4px, #fff 4.6px);
+  /* Ring grows as the eye shuts */
+  box-shadow: inset 0 0 0
+    calc(2px / var(--open, 1))
+    #1f2433;
+  scale: 1 var(--open, 1);
+}
+.crew i::after { right: 0; }
+/* Lets --open itself animate */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@keyframes blink {
+  0%, 95%, 100% { scale: 1; }
+  97.5% { scale: 1 .1; }
+}
+@media (prefers-reduced-motion:
+  reduce) {
+  .crew > div { transition: none; }
+  .crew i { animation: none; }
+}
+
+/* Give each pal a flat body */
+.blob {
+  border-radius: 85px 85px 0 0;
+  background: #8b5cf6;
+}
+.pill {
+  border-radius: 42px;
+  background: #22d3b6;
+}
+.star svg {
+  fill: #fbbf24;
+  stroke: #fbbf24;
+}
