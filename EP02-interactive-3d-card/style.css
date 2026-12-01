@@ -1,0 +1,72 @@
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0b0d14;
+  font-family: system-ui;
+  color: #e8ebf2;
+}
+
+.card {
+  position: relative;
+  width: 305px;
+  padding: 42px 32px;
+  border-radius: 28px;
+  transform-style: preserve-3d;
+  transform: perspective(800px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.6s
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: linear-gradient(
+    145deg, #23283d, #11131d
+  );
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 30px 60px #000a;
+  text-align: center;
+  font-size: 19px;
+}
+
+.orb {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg, #8759f2, #31c8db
+  );
+}
+
+.card p {
+  color: #8b93ab;
+}
+
+.card.is-active {
+  transition: none;
+}
+
+.card > * {
+  transform: translateZ(50px);
+}
+
+.card .orb {
+  transform: translateZ(100px);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    #ffffff4d, transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.card.is-active::after {
+  opacity: 1;
+}

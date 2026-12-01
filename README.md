@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | حروف تتحول إلى جسيمات تفاعلية | JS | قريبًا ⏳ |
 | 2 | اصنع أداة استخراج ألوان داخل المتصفح! | JS | قريبًا ⏳ |
-| 3 | بطاقة ثلاثية الأبعاد تتفاعل مع الماوس | JS | قريبًا ⏳ |
+| 3 | بطاقة ثلاثية الأبعاد تتفاعل مع الماوس | JS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP02-interactive-3d-card) |
 | 4 | متجر تفاعلي بالكامل باستخدام CSS؟ | CSS | قريبًا ⏳ |
 | 5 | خلفية أورورا متحركة باستخدام CSS | CSS | قريبًا ⏳ |
 | 6 | فلترة المشاريع بحركة FLIP | JS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP13-flip-filter-gallery) |
