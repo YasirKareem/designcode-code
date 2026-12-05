@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0b0b10;
+}
+
+.compare {
+  --pos: 50%;
+  position: relative;
+  width: 640px;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.view h1, .view p {
+  margin: 0 0 12px;
+}
+
+/* Before: an unfinished hero */
+.before {
+  background: #e8e8e8;
+  color: #333;
+  font-family: "Times New Roman";
+}
+
+/* After: the polished redesign */
+.after {
+  clip-path: inset(0
+    calc(100% - var(--pos)) 0 0);
+  background:
+    radial-gradient(at 80% 10%,
+      #ec489966, #0000 50%),
+    radial-gradient(at 10% 90%,
+      #06b6d455, #0000 50%),
+    #120f2b;
+  color: #f4f2ff;
+  font-family: system-ui;
+}
+.after h1 {
+  font-size: 64px;
+  letter-spacing: -3px;
+}
+.after p {
+  color: #b9b4dc;
+}
+.after a {
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: #f4f2ff;
+  color: #120f2b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font: 600 11px system-ui;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.before .tag {
+  right: 14px;
+  background: #0000001a;
+}
+.after .tag {
+  left: 14px;
+  background: #ffffff26;
+}
+
+/* The divider and its grip */
+.handle {
+  position: absolute;
+  inset: 0 auto;
+  left: var(--pos);
+  width: 4px;
+  padding: 0;
+  border: 0;
+  translate: -50%;
+  background: #fff;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.handle::after {
+  content: "⇆";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  color: #120f2b;
+  font: 20px/44px system-ui;
+  box-shadow: 0 6px 20px #0006;
+}
+.handle:focus-visible::after {
+  outline: 3px solid #ec4899;
+}

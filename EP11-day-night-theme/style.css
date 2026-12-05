@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* Night sky with stars */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(
+      #fff 1px, #0000 2px)
+      0 0 / 97px 83px,
+    radial-gradient(
+      #fffa 1px, #0000 2px)
+      40px 30px / 61px 53px,
+    linear-gradient(#050a24,#16224f);
+}
+
+.orb {
+  position: absolute;
+  top: 54px;
+  right: 120px;
+  width: 84px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.card {
+  position: relative;
+  padding: 26px 34px;
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+.card h1 {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 400;
+}
+.card p {
+  margin: 6px 0 18px;
+  font-style: italic;
+}
+
+/* The switch control */
+.toggle {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font: 600 14px system-ui;
+}
+.toggle input {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 99px;
+  background: #0003;
+  cursor: pointer;
+}
+.toggle input::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.4s;
+}
+.toggle input:checked::before {
+  translate: 20px;
+}
+.toggle input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media
+  (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --sky: #9ed5f5;
+  --ink: #1c2a3a;
+  --orb: #ffcf7a;
+}
+
+:root:has(#night:checked) {
+  color-scheme: dark;
+  --sky: #0a1233;
+  --ink: #eef1ff;
+  --orb: #e9edff;
+}
+
+.scene {
+  color: var(--ink);
+  background: linear-gradient(
+    var(--sky), #ffe7c2);
+}
+
+.card {
+  background: light-dark(
+    #ffffff8c, #0b1230b3);
+}
+
+.orb {
+  background: var(--orb);
+  box-shadow: 0 0 60px var(--orb);
+}
+
+.scene::before {
+  transition: opacity 1.2s;
+}
+:root:has(#night:checked)
+  .scene::before {
+  opacity: 1;
+}
+
+.orb {
+  transition: translate 1.2s,
+    background 1.2s;
+}
+:root:has(#night:checked) .orb {
+  translate: -380px 30px;
+}
+
+.scene, .card {
+  transition: color 1.2s,
+    background-color 1.2s;
+}

@@ -16,7 +16,7 @@
 | 2 | اصنع أداة استخراج ألوان داخل المتصفح! | JS | قريبًا ⏳ |
 | 3 | بطاقة ثلاثية الأبعاد تتفاعل مع الماوس | JS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP02-interactive-3d-card) |
 | 4 | متجر تفاعلي بالكامل باستخدام CSS؟ | CSS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP18-product-configurator) |
-| 5 | خلفية أورورا متحركة باستخدام CSS | CSS | قريبًا ⏳ |
+| 5 | خلفية أورورا متحركة باستخدام CSS | CSS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP09-aurora-mesh) |
 | 6 | فلترة المشاريع بحركة FLIP | JS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP13-flip-filter-gallery) |
 | 7 | تأثير الزجاج باستخدام CSS | CSS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP01-glass-card) |
 | 8 | البطاقات السينمائية المتحركة | JS | [افتح الكود](https://github.com/YasirKareem/designcode-code/tree/main/EP39-cinematic-expanding-cards) |
