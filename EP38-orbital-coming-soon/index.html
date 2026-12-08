@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>orbit · Coming soon</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <radialGradient id="glow">
+    <stop offset="0"
+      stop-color="#8b5cf6"
+      stop-opacity=".5" />
+    <stop offset="1"
+      stop-color="#8b5cf6"
+      stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="planet"
+    cx=".36" cy=".3" r=".8">
+    <stop offset="0"
+      stop-color="#ddd6fe" />
+    <stop offset=".45"
+      stop-color="#8b5cf6" />
+    <stop offset="1"
+      stop-color="#1e1147" />
+  </radialGradient>
+  <g id="core">
+    <circle r="70" />
+    <ellipse rx="70" ry="22" />
+    <ellipse rx="26" ry="70" />
+  </g>
+</svg>
+<header class="top">
+  <b class="logo">orbit</b>
+  <span class="tag"
+    >Launch / 001</span>
+  <span class="status">
+    In development</span>
+</header>
+<main class="hero">
+  <div class="copy">
+    <p class="kicker"
+      >The next chapter</p>
+    <h1>Something extraordinary
+      is coming.</h1>
+    <p class="lead">A new experience
+      in design, motion and code.</p>
+  </div>
+  <button class="play"
+    data-playing="false">
+    <span>Pause motion</span>
+    <span>Play motion</span>
+  </button>
+  <svg class="scene"
+    viewBox="-300 -300 600 600"
+    role="img" aria-label=
+    "Three particles orbit a core">
+    <clipPath id="half">
+      <rect x="-300" width="600"
+        height="300" />
+    </clipPath>
+    <circle class="halo" r="190" />
+    <g class="back"></g>
+    <use class="core" href="#core" />
+    <g class="front"></g>
+  </svg>
+</main>
+<footer class="legend">
+  <span class="violet">Design</span>
+  <span class="cyan">Motion</span>
+  <span class="gold">Code</span>
+  <span class="soon">Launching when
+    it’s ready.</span>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

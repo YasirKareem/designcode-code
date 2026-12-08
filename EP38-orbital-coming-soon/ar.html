@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>orbit · قريبًا</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <radialGradient id="glow">
+    <stop offset="0"
+      stop-color="#8b5cf6"
+      stop-opacity=".5" />
+    <stop offset="1"
+      stop-color="#8b5cf6"
+      stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="planet"
+    cx=".36" cy=".3" r=".8">
+    <stop offset="0"
+      stop-color="#ddd6fe" />
+    <stop offset=".45"
+      stop-color="#8b5cf6" />
+    <stop offset="1"
+      stop-color="#1e1147" />
+  </radialGradient>
+  <g id="core">
+    <circle r="70" />
+    <ellipse rx="70" ry="22" />
+    <ellipse rx="26" ry="70" />
+  </g>
+</svg>
+<header class="top">
+  <b class="logo">orbit</b>
+  <span class="tag"
+    >إطلاق / 001</span>
+  <span class="status">
+    قيد التطوير</span>
+</header>
+<main class="hero">
+  <div class="copy">
+    <p class="kicker"
+      >الفصل التالي</p>
+    <h1>شيء استثنائي
+      قادم قريبًا.</h1>
+    <p class="lead">تجربة جديدة في التصميم
+      والحركة والكود.</p>
+  </div>
+  <button class="play"
+    data-playing="false">
+    <span>إيقاف الحركة</span>
+    <span>تشغيل الحركة</span>
+  </button>
+  <svg class="scene"
+    viewBox="-300 -300 600 600"
+    role="img" aria-label=
+    "ثلاثة جسيمات تدور حول نواة">
+    <clipPath id="half">
+      <rect x="-300" width="600"
+        height="300" />
+    </clipPath>
+    <circle class="halo" r="190" />
+    <g class="back"></g>
+    <use class="core" href="#core" />
+    <g class="front"></g>
+  </svg>
+</main>
+<footer class="legend">
+  <span class="violet">تصميم</span>
+  <span class="cyan">حركة</span>
+  <span class="gold">كود</span>
+  <span class="soon">نطلقه حين
+    يكتمل.</span>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

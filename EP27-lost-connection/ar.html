@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>انقطع الاتصال</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body data-state="idle">
+  <main class="page">
+    <p class="tag">
+      <span class="off">
+        عرض: غير متصل</span>
+      <span class="on">
+        اتصال تجريبي</span>
+    </p>
+    <svg class="rig"
+      viewBox="0 70 640 200"
+      role="group"
+      aria-label="الكابل والمقبس"
+      dir="ltr">
+      <path class="cable left"
+        d="M-60 230C60 250 92 220
+          172 190" />
+      <path class="flow" />
+      <path class="cable" d="M470 170
+        C560 170 600 240 700 250" />
+      <circle class="halo" cx="400"
+        cy="170" r="34" />
+      <g class="plug" tabindex="0"
+        role="button"
+        aria-label="قابس الكابل"
+        aria-describedby="hint"
+        transform="translate(250
+          190)">
+        <path class="pins"
+          d="M-18-10H0M-18 10H0" />
+        <rect x="-78" y="-22" rx="10"
+          width="60" height="44" />
+        <path class="grip"
+          d="M-62-9v18M-50-9v18" />
+      </g>
+      <g class="socket">
+        <rect class="case" x="400"
+          y="138" width="70"
+          height="64" rx="12" />
+        <rect class="slot" x="400"
+          y="157" width="16"
+          height="6" />
+        <rect class="slot" x="400"
+          y="177" width="16"
+          height="6" />
+        <circle class="led" cx="452"
+          cy="156" r="5" />
+      </g>
+      <circle class="spark" cx="400"
+        cy="170" r="12" />
+    </svg>
+    <section class="copy">
+      <h1>
+        <span class="off">
+          انقطع الاتصال</span>
+        <span class="on">
+          تم الاتصال</span>
+      </h1>
+      <p id="hint">
+        <span class="off">اسحب القابس
+          إلى المقبس.
+        </span>
+        <span class="on">الكابل التجريبي
+          متصل. افصله لإعادة التجربة.</span>
+      </p>
+      <button class="action"
+        type="button">
+        <span class="off">
+          وصّل الكابل</span>
+        <span class="on">
+          افصل</span>
+      </button>
+      <p class="net">متصفحك:
+        <span class="up">
+          متصل</span>
+        <span class="down">
+          غير متصل</span>
+      </p>
+      <p class="demo">عرض تجريبي: هذا الكابل
+        لا يغيّر اتصالك الحقيقي بالشبكة.</p>
+    </section>
+    <p class="sr" aria-live="polite"
+      data-on="تم الاتصال (تجريبي)."
+      data-off="تم الفصل."></p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

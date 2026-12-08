@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>البحث · تجريبي</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+<main>
+  <div class="search">
+    <button class="toggle"
+      aria-label="بحث"
+      aria-expanded="false">
+      <svg aria-hidden="true"><use
+        href="#lens" /></svg>
+    </button>
+    <div class="panel" id="panel"
+      inert>
+      <input id="q" type="search"
+        placeholder="ابحث في المواضيع"
+        aria-label="ابحث في المواضيع"
+        autocomplete="off" />
+      <button class="close"
+        aria-label="إغلاق البحث"
+        >✕</button>
+      <div class="drop">
+        <p class="count"
+          role="status"></p>
+        <ul class="results"></ul>
+      </div>
+    </div>
+  </div>
+  <p class="picked" role="status"
+    data-text="تم اختيار:"></p>
+  <p class="note">تجريبي: 8 مواضيع
+    محلية. لا يُرسل شيء.</p>
+</main>
+<svg hidden><symbol id="lens"
+  viewBox="0 0 24 24"><circle
+  cx="11" cy="11" r="6.5" />
+  <path d="m16 16 4.5 4.5" />
+</symbol></svg>
+<!-- local demo data -->
+<template id="topics"
+  data-none="لا نتائج"
+  data-one="نتيجة واحدة"
+  data-many="النتائج: #"
+  data-more="النتائج: # (تظهر 5)">
+  <li data-tags="fonts type text خطوط حروف نصوص">
+    <button type="button"
+      data-id="type"><i
+      class="ico" data-s="c"
+      style="--h: 265"></i>
+      <span>الطباعة والخطوط</span>
+      <small>تصميم</small>
+    </button></li>
+  <li
+    data-tags="colors hue contrast ألوان تباين">
+    <button type="button"
+      data-id="color"><i
+      class="ico" data-s="s"
+      style="--h: 320"></i>
+      <span>لوحة الألوان</span>
+      <small>تصميم</small>
+    </button></li>
+  <li
+    data-tags="buttons cards forms أزرار بطاقات نماذج">
+    <button type="button"
+      data-id="ui"><i
+      class="ico" data-s="d"
+      style="--h: 200"></i>
+      <span>مكونات الواجهة</span>
+      <small>UI</small>
+    </button></li>
+  <li data-tags="animation easing حركة تسارع">
+    <button type="button"
+      data-id="motion"><i
+      class="ico" data-s="c"
+      style="--h: 170"></i>
+      <span>تصميم الحركة</span>
+      <small>حركة</small>
+    </button></li>
+  <li
+    data-tags="css motion keyframe حركة إطارات">
+    <button type="button"
+      data-id="anim"><i
+      class="ico" data-s="s"
+      style="--h: 215"></i>
+      <span>حركة CSS</span>
+      <small>CSS</small>
+    </button></li>
+  <li data-tags="events code js أحداث برمجة">
+    <button type="button"
+      data-id="js"><i
+      class="ico" data-s="d"
+      style="--h: 48"></i>
+      <span>جافاسكربت</span>
+      <small>JS</small>
+    </button></li>
+  <li data-tags="vector icons paths svg متجهات مسارات">
+    <button type="button"
+      data-id="svg"><i
+      class="ico" data-s="c"
+      style="--h: 15"></i>
+      <span>أيقونات SVG</span>
+      <small>SVG</small>
+    </button></li>
+  <li data-tags="grid flexbox css شبكة تخطيط">
+    <button type="button"
+      data-id="layout"><i
+      class="ico" data-s="s"
+      style="--h: 145"></i>
+      <span>أنظمة التخطيط</span>
+      <small>CSS</small>
+    </button></li>
+  <li class="empty"><span>لا شيء
+    يطابق «<b></b>»</span></li>
+</template>
+<script src="main.js"></script>
+</body>
+</html>

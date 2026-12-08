@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>التقييم · تجريبي</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>كيف كانت
+      تجربتك؟</h1>
+    <p class="hint">نموذج تجريبي:
+      لا يُرسل أي تقييم.</p>
+    <svg class="face"
+      viewBox="0 0 200 200"
+      aria-hidden="true">
+      <circle class="head"
+        cx="100" cy="100" r="80" />
+      <path id="brow" class="brow"
+        d="M62 68 L86 68" />
+      <path class="mouth"
+        d="M64 132 Q100 132
+          136 132" />
+      <g class="eyes">
+      <ellipse id="eye" class="eye"
+        cx="76" cy="94"
+        rx="8" ry="8" />
+      <use href="#eye"
+        transform="matrix(-1 0 0
+          1 200 0)" />
+      </g>
+      <!-- mirror: the right brow -->
+      <use href="#brow"
+        transform="matrix(-1 0 0
+          1 200 0)" />
+      <g class="badge">
+        <circle cx="166" cy="34"
+          r="20" />
+        <path
+          d="M156 34l7 7 13-13" />
+      </g>
+    </svg>
+    <p class="word"
+      aria-hidden="true"></p>
+    <label for="rate">تقييمك
+      </label>
+    <input id="rate" type="range"
+      min="1" max="5" list="levels"
+      autocomplete="off" />
+    <datalist id="levels">
+      <option value="1"
+        label="سيئ جدًا"></option>
+      <option value="2"
+        label="سيئ"></option>
+      <option value="3"
+        label="متوسط"></option>
+      <option value="4"
+        label="جيد"></option>
+      <option value="5"
+        label="ممتاز"></option>
+    </datalist>
+    <button class="send"
+      data-again="قيّم مرة أخرى"
+      >أرسل التقييم</button>
+    <p class="thanks" role="status"
+      data-text="شكرًا! تقييمك:">
+    </p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

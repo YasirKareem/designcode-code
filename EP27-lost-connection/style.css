@@ -1,0 +1,208 @@
+/* Design&Code · Lost connection */
+:root {
+  --bg: #0b1020;
+  --violet: #9b5cff;
+  --deep: #7b3ff2;
+  --mint: #59d5cb;
+  --amber: #f2a93b;
+  --text: #e8ecf8;
+  --muted: #98a1bf;
+  --line: #3a4466;
+  --panel: #141c36;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      60% 50% at 50% 38%,
+      #9b5cff17, transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui,
+    "Segoe UI", sans-serif;
+}
+.page {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(6px, 2.4vh, 20px);
+  padding: 24px 16px;
+  text-align: center;
+}
+.tag {
+  margin: 0;
+  font: 600 12px/1 ui-monospace,
+    Consolas, monospace;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+[data-state="connected"] .tag {
+  color: var(--mint);
+}
+
+/* The rig: cable, plug, socket */
+.rig {
+  width: min(92vw, 600px, 112vh);
+  overflow: visible;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  /* not honoured on SVG parts */
+  touch-action: none;
+}
+.cable {
+  stroke: #2a3352;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.plug rect {
+  fill: var(--panel);
+  stroke: var(--violet);
+  stroke-width: 3;
+}
+.pins {
+  stroke: #c9d1e8;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.plug {
+  cursor: grab;
+  outline: none;
+}
+.plug:active { cursor: grabbing; }
+.plug:focus-visible rect {
+  stroke: var(--mint);
+  stroke-width: 4;
+}
+.grip {
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.case {
+  fill: var(--panel);
+  stroke-width: 3;
+  transition: stroke .3s;
+}
+.slot {
+  fill: #05070f;
+  stroke: none;
+}
+.led {
+  fill: var(--amber);
+  stroke: none;
+  transition: fill .3s;
+}
+[data-state="connected"] .case {
+  stroke: var(--mint);
+}
+[data-state="connected"] .led {
+  fill: var(--mint);
+}
+.flow {
+  stroke: var(--mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 24;
+  opacity: 0;
+}
+.halo,
+.spark {
+  stroke: var(--mint);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+/* Message, button, status */
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+}
+.copy p { margin: 0; }
+#hint { color: var(--muted); }
+.on { display: none; }
+[data-state="connected"] .on {
+  display: inline;
+}
+[data-state="connected"] .off {
+  display: none;
+}
+.action {
+  font: inherit;
+  font-weight: 600;
+  margin-top: 6px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--deep);
+  color: #fff;
+  cursor: pointer;
+}
+.action:hover {
+  box-shadow: 0 0 0 4px #9b5cff40;
+}
+.net {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 600 12px/1.6 ui-monospace,
+    Consolas, monospace;
+  color: var(--muted);
+}
+.js .net { display: inline-flex; }
+.net::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.net .down { display: none; }
+[data-net="offline"] .net .up {
+  display: none;
+}
+[data-net="offline"] .net .down {
+  display: inline;
+}
+[data-net="offline"] .net::before {
+  background: var(--amber);
+}
+.demo {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+/* Arabic letters must stay joined */
+:lang(ar) .tag { letter-spacing: 0; }
+
+@media (prefers-reduced-motion:
+  reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

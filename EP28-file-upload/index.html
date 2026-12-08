@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>Upload a file</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body class="idle">
+  <main class="page">
+    <p class="tag">Upload</p>
+    <section class="zone"
+      aria-labelledby="title">
+      <div class="folder"
+        aria-hidden="true">
+        <div class="back"></div>
+        <div class="doc">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="front">
+          <span class="badge"></span>
+        </div>
+      </div>
+      <h1 id="title">
+        <span class="on-idle">
+          Drop a file here</span>
+        <span class="on-over">
+          Release to drop</span>
+        <span class="on-selected">
+          Got it</span>
+        <span class="on-busy">
+          Uploading…</span>
+        <span class="on-done">
+          Upload complete</span>
+        <span class="on-error">
+          That file won't work</span>
+      </h1>
+      <p class="file">
+        <span class="name"
+          dir="auto">
+          <span class="base"></span>
+          <span class="ext"></span>
+        </span>
+        <span class="size"></span>
+      </p>
+      <p class="hint">
+        <span class="on-idle
+          on-over">
+          PNG, JPG, WEBP or PDF,
+          up to 5 MB</span>
+        <span class="on-selected
+          on-busy">Simulated: it
+          stays on this device</span>
+        <span class="on-done">Ready
+          to use. Nothing was sent.
+        </span>
+        <span class="on-error
+          why-type">
+          Use PNG, JPG, WEBP or PDF.
+        </span>
+        <span class="on-error
+          why-size">
+          Keep it under 5 MB.</span>
+        <span class="on-error
+          why-many">
+          One file at a time.</span>
+      </p>
+      <div class="bar"
+        role="progressbar"
+        aria-label="Upload progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0">
+        <i></i></div>
+      <div class="actions">
+        <input id="file" class="sr"
+          type="file" accept=".png,
+          .jpg, .jpeg,
+          .webp, .pdf" />
+        <label class="pick"
+          for="file">
+          Choose file</label>
+        <button class="remove"
+          type="button">
+          Remove</button>
+      </div>
+    </section>
+    <p class="try">Try:
+      <button class="sample"
+        type="button"
+        data-name="brief.pdf"
+        data-type="application/pdf"
+        data-kb="18">
+        brief.pdf</button>
+      <button class="sample"
+        type="button"
+        data-name="clip.mov"
+        data-type="video/quicktime"
+        data-kb="12000">
+        clip.mov</button>
+    </p>
+    <p class="note">Simulated upload:
+      your file never leaves this
+      device.</p>
+    <p class="sr" aria-live="polite">
+    </p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

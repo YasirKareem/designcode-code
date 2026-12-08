@@ -1,0 +1,202 @@
+/* Design&Code · 404 Lost signal */
+:root {
+  --bg: #0b1020;
+  --violet: #9b5cff;
+  --deep: #7b3ff2;
+  --mint: #59d5cb;
+  --text: #e8ecf8;
+  --muted: #98a1bf;
+  --line: #3a4466;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      60% 50% at 50% 40%,
+      #9b5cff1c, transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui,
+    "Segoe UI", sans-serif;
+}
+.page {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(8px, 3vh, 24px);
+  padding: 24px 16px;
+  text-align: center;
+}
+.tag {
+  margin: 0;
+  font: 600 12px/1 ui-monospace,
+    Consolas, monospace;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+/* The sign: 4, the slot, 4 */
+.sign {
+  width: min(86vw, 600px, 112vh);
+  overflow: visible;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.four,
+.zero {
+  stroke: var(--violet);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(
+    0 0 14px #9b5cff66);
+}
+/* The 0 is drawn in by main.js */
+.zero {
+  stroke-linecap: butt;
+  stroke-dashoffset: var(--draw, 0);
+  transform: rotate(-90deg);
+  transform-origin: 320px 120px;
+}
+.js .zero { stroke-dasharray: 1; }
+[data-state="missing"] .zero {
+  visibility: hidden;
+}
+/* Whole again: no dash seam */
+[data-state="found"] .zero {
+  stroke-dasharray: none;
+}
+.slot,
+.ghost {
+  stroke: var(--mint);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.slot {
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.ghost {
+  stroke-width: 2;
+  stroke-dasharray: 4 10;
+}
+[data-state="missing"] .slot {
+  opacity: 1;
+  animation: blink 1s
+    steps(1) infinite;
+}
+[data-state="missing"] .ghost,
+[data-state="scanning"] .ghost {
+  opacity: .35;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* The scanner */
+.scanner { opacity: 0; }
+.lens,
+.pulse,
+.reticle {
+  stroke: var(--mint);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.lens path { stroke-width: 5; }
+.dial {
+  fill: #59d5cb2e;
+  stroke: none;
+}
+.pulse { opacity: 0; }
+.glint {
+  stroke: var(--mint);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: .05 .95;
+  stroke-dashoffset: .025;
+  opacity: 0;
+}
+
+/* Message and actions */
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transition: opacity .6s,
+    translate .6s;
+}
+.js .copy {
+  opacity: 0;
+  translate: 0 12px;
+}
+[data-ready] .copy,
+.copy:focus-within {
+  opacity: 1;
+  translate: none;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+/* Arabic letters must stay joined */
+:lang(ar) .tag,
+:lang(ar) h1 {
+  letter-spacing: 0;
+}
+.copy p {
+  margin: 0;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.actions > * {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow .2s,
+    border-color .2s;
+}
+.actions .home {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+}
+.home:hover {
+  box-shadow: 0 0 0 4px #9b5cff40;
+}
+.again:hover {
+  border-color: var(--mint);
+}
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion:
+  reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

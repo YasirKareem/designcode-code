@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>Connection lost</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body data-state="idle">
+  <main class="page">
+    <p class="tag">
+      <span class="off">
+        Offline demo</span>
+      <span class="on">
+        Demo link</span>
+    </p>
+    <svg class="rig"
+      viewBox="0 70 640 200"
+      role="group"
+      aria-label="Cable and socket">
+      <path class="cable left"
+        d="M-60 230C60 250 92 220
+          172 190" />
+      <path class="flow" />
+      <path class="cable" d="M470 170
+        C560 170 600 240 700 250" />
+      <circle class="halo" cx="400"
+        cy="170" r="34" />
+      <g class="plug" tabindex="0"
+        role="button"
+        aria-label="Cable plug"
+        aria-describedby="hint"
+        transform="translate(250
+          190)">
+        <path class="pins"
+          d="M-18-10H0M-18 10H0" />
+        <rect x="-78" y="-22" rx="10"
+          width="60" height="44" />
+        <path class="grip"
+          d="M-62-9v18M-50-9v18" />
+      </g>
+      <g class="socket">
+        <rect class="case" x="400"
+          y="138" width="70"
+          height="64" rx="12" />
+        <rect class="slot" x="400"
+          y="157" width="16"
+          height="6" />
+        <rect class="slot" x="400"
+          y="177" width="16"
+          height="6" />
+        <circle class="led" cx="452"
+          cy="156" r="5" />
+      </g>
+      <circle class="spark" cx="400"
+        cy="170" r="12" />
+    </svg>
+    <section class="copy">
+      <h1>
+        <span class="off">
+          Connection lost</span>
+        <span class="on">
+          Connected</span>
+      </h1>
+      <p id="hint">
+        <span class="off">Drag the
+          plug into the socket.
+        </span>
+        <span class="on">The demo
+          cable is in. Unplug to
+          replay.</span>
+      </p>
+      <button class="action"
+        type="button">
+        <span class="off">
+          Connect cable</span>
+        <span class="on">
+          Unplug</span>
+      </button>
+      <p class="net">Your browser:
+        <span class="up">
+          online</span>
+        <span class="down">
+          offline</span>
+      </p>
+      <p class="demo">Demo only: this
+        cable doesn't change your
+        network.</p>
+    </section>
+    <p class="sr" aria-live="polite"
+      data-on="Connected (demo)."
+      data-off="Unplugged."></p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

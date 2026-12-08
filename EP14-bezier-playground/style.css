@@ -1,0 +1,44 @@
+body {
+  margin: 0;
+  background:
+    radial-gradient(#ffffff14 1px,
+      #0000 1.5px) 0 0 / 24px 24px,
+    #0a0b12;
+}
+
+svg {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.curve {
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0 0 6px #8b5cf6);
+}
+.guide {
+  stroke: #ffffff40;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.end {
+  fill: #0a0b12;
+  stroke: #ffffffb3;
+  stroke-width: 2;
+}
+.handle {
+  fill: #0a0b12;
+  stroke: #facc15;
+  stroke-width: 3;
+  cursor: grab;
+  touch-action: none;
+}
+.dot {
+  fill: #ecfeff;
+  filter:
+    drop-shadow(0 0 10px #22d3ee);
+}

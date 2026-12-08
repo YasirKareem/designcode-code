@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #e8ebf2;
+  color: #161a2b;
+  font-family: system-ui;
+}
+.board {
+  width: 470px;
+  padding: 18px;
+  border-radius: 22px;
+  background: #f8f9fc;
+  box-shadow:
+    0 20px 50px -30px #1c2340;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+h1 { margin: 0; font-size: 20px; }
+header p {
+  margin: 0;
+  font-size: 12px;
+  color: #7a8099;
+}
+.tasks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 14px 0 6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 0 #dfe3ee,
+    0 2px 6px -3px #1c234022;
+  font-size: 15px;
+  font-weight: 600;
+  counter-increment: n;
+}
+/* The number shows the DOM order */
+.card::after {
+  content: counter(n,
+    decimal-leading-zero);
+  order: -1;
+  font: 600 12px ui-monospace;
+  color: #a3a9c2;
+}
+.card span { flex: 1; }
+.grip {
+  order: -2;
+  width: 28px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: radial-gradient(
+    #9aa1bb 1.6px, #0000 2.2px)
+    center / 8px 8px;
+  cursor: grab;
+  touch-action: none;
+}
+.grip:focus-visible {
+  outline: 2px solid #f5b400;
+}
+.card i {
+  padding: 4px 9px;
+  border-radius: 99px;
+  font: 600 11px system-ui;
+  background: #eef0f7;
+  color: #59607c;
+}
+.card .qa { background: #fde8e8; }
+.card .web { background: #e3f0ff; }
+.card .media { background: #f0e8ff; }
+.dragging {
+  position: relative;
+  z-index: 2;
+  scale: 1.03;
+  box-shadow:
+    0 18px 30px -12px #1c234066;
+}
+.marker {
+  position: fixed;
+  top: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #f5b400;
+  box-shadow: 0 0 0 3px #f5b40033;
+}
+.live {
+  min-height: 16px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #7a8099;
+}

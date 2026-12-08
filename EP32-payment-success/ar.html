@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>DC Pay · دفع تجريبي</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="pay"
+    data-state="idle">
+    <header class="top">
+      <p class="demo">عملية دفع تجريبية —
+        لا يتم خصم أي مبلغ.</p>
+      <label class="sim">
+        <input type="checkbox"
+          id="fail" />
+        محاكاة رفض الدفع</label>
+    </header>
+    <article class="ticket">
+      <div class="face"
+        aria-hidden="true">
+        <i class="chip"></i>
+        <b class="brand">DC Pay</b>
+        <p class="plan">خطة الاستوديو ·
+          شهر واحد</p>
+        <p class="num"><bdo dir="ltr">•••• 0032</bdo></p>
+        <i class="scan"></i>
+      </div>
+      <svg class="check"
+        viewBox="0 0 52 52"
+        aria-hidden="true">
+        <circle cx="26" cy="26"
+          r="23" pathLength="1" />
+        <path d="M15 27l7 7 15-15"
+          pathLength="1" />
+      </svg>
+      <p class="amount" data-flip>
+        $24.00</p>
+      <ul class="rows">
+        <li data-flip>خطة الاستوديو
+          <b>$20.00</b></li>
+        <li data-flip>الضريبة
+          <b>$4.00</b></li>
+        <li data-flip>رقم العملية
+          <b>DC-32-0815</b></li>
+      </ul>
+    </article>
+    <button class="go" data-flip
+      data-busy="جارٍ المعالجة…"
+      data-paid="دفعة جديدة"
+      data-fail="أعد المحاولة"
+      >ادفع $24.00</button>
+    <p class="msg" role="status"
+      data-flip
+      data-busy="جارٍ تنفيذ الدفع
+        التجريبي…"
+      data-paid="تمت عملية الدفع التجريبية
+        بنجاح."
+      data-fail="رُفضت العملية التجريبية.
+        لم يُخصم أي مبلغ."></p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

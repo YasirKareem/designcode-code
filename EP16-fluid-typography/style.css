@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #d9d3c7;
+  font-family: system-ui;
+}
+.hero {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f4f1ea;
+  color: #141414;
+  overflow: hidden;
+}
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #d1401f;
+}
+h1 {
+  margin: 12px 0;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+/* Fixed: fine on one screen only */
+h1 {
+  font-size: 88px;
+}
+.lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a4740;
+}
+.hero a {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: #141414;
+  color: #f4f1ea;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Fluid: grows with its container */
+.hero {
+  container-type: inline-size;
+}
+h1 {
+  font-size:
+    clamp(2rem, 8.4cqi + 0.6rem,
+      5rem);
+}
+h1 {
+  text-wrap: balance;
+}
+.lede {
+  text-wrap: pretty;
+}
+
+/* Spacing that breathes with it */
+.hero {
+  padding: clamp(18px, 6cqi, 48px);
+}
+h1 {
+  margin: clamp(8px, 2cqi, 18px) 0;
+}
+.lede {
+  font-size:
+    clamp(14px, 12px + 0.5cqi, 17px);
+}

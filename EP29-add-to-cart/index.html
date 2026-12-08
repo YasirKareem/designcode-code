@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>Orbit Headphones</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <svg class="defs"
+    aria-hidden="true">
+    <symbol id="cans"
+      viewBox="0 0 64 64">
+      <path d="M12 38v-8a20 20 0 0 1
+        40 0v8" fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+        stroke-linecap="round" />
+      <rect x="7" y="34" width="13"
+        height="22" rx="6"
+        fill="currentColor" />
+      <rect x="44" y="34" width="13"
+        height="22" rx="6"
+        fill="currentColor" />
+    </symbol>
+    <symbol id="bag"
+      viewBox="0 0 32 32">
+      <path d="M7 11h18l-1.5 16h-15z
+        M12 11V9a4 4 0 0 1 8 0v2"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linejoin="round" />
+    </symbol>
+  </svg>
+  <header class="bar">
+    <p class="shop">Studio Store</p>
+    <div class="bag">
+      <svg aria-hidden="true">
+        <use href="#bag" /></svg>
+      <span class="sr">Bag</span>
+      <span class="count"
+        data-count="0">0</span>
+    </div>
+    <template id="parcel">
+      <div class="parcel"
+        aria-hidden="true">
+        <svg>
+          <use href="#cans" /></svg>
+      </div>
+    </template>
+  </header>
+  <main class="page">
+    <article class="card">
+      <div class="art">
+        <svg aria-hidden="true">
+          <use href="#cans" /></svg>
+      </div>
+      <div class="info">
+        <p class="kicker">
+          Wireless · Over-ear</p>
+        <h1>Orbit Headphones</h1>
+        <p class="price">$129</p>
+        <button class="add"
+          type="button">
+          Add to bag</button>
+      </div>
+    </article>
+    <p class="note">Demo store:
+      nothing is charged or sent.</p>
+  </main>
+  <p class="toast"
+    aria-hidden="true">
+    Added to bag</p>
+  <p class="sr" aria-live="polite"
+    data-added="Added to bag:"
+    data-total="Items in bag: {n}.">
+  </p>
+  <script src="main.js"></script>
+</body>
+</html>

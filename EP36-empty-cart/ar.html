@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>حقيبة التسوق · تجريبي</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+<main>
+<section class="cart">
+  <header>
+    <h1 tabindex="-1"
+      >حقيبة التسوق</h1>
+    <span class="count"></span>
+  </header>
+  <ul class="items"></ul>
+  <div class="empty" inert>
+    <div>
+      <svg aria-hidden="true"><use
+        href="#bag" /></svg>
+      <h2>سلتك فارغة</h2>
+      <p>أضف شيئًا تحبه.</p>
+      <button class="restore"
+        >أضف المنتجات التجريبية</button>
+    </div>
+  </div>
+  <footer aria-live="polite">
+    <span>المجموع الفرعي</span>
+    <strong class="total"></strong>
+  </footer>
+</section>
+<p class="note">عرض تفاعلي
+  — لا عمليات شراء حقيقية.</p>
+<p class="sr" role="status"></p>
+</main>
+<!-- icons and demo products -->
+<svg hidden>
+<symbol id="bag"
+  viewBox="0 0 64 64" fill="none"
+  stroke="currentColor"
+  stroke-width="3"
+  stroke-linejoin="round"><path
+  d="M12 22h40l-3 32H15z" /><path
+  d="M24 22v-4a8 8 0 0 1 16 0v4"
+  stroke-linecap="round" />
+</symbol>
+<symbol id="phones"
+  viewBox="0 0 48 48"><path
+  d="M10 28v-6a14 14 0 0 1 28 0v6"
+  fill="none" stroke="currentColor"
+  stroke-width="4" /><rect x="6"
+  y="26" width="10" height="14"
+  rx="4" fill="currentColor" />
+  <rect x="32" y="26" width="10"
+  height="14" rx="4"
+  fill="currentColor" /></symbol>
+<symbol id="speaker"
+  viewBox="0 0 48 48"><rect
+  x="12" y="6" width="24"
+  height="36" rx="6"
+  fill="currentColor" /><circle
+  cx="24" cy="29" r="7" fill="#fff"
+  /><circle cx="24" cy="15" r="3"
+  fill="#fff" /></symbol>
+</svg>
+<template id="products"
+  data-one="عنصر واحد"
+  data-many="العناصر: #"
+  data-removed="حُذف:"
+  data-empty="سلتك فارغة."
+  data-restored="أُضيفت المنتجات.">
+<li data-id="phones"
+  data-price="12900" data-qty="1">
+  <div class="row">
+    <svg class="thumb"
+      aria-hidden="true"><use
+      href="#phones" /></svg>
+    <div class="info">
+      <h3>سماعات الاستوديو</h3>
+      <p class="price">$129.00</p>
+    </div>
+    <div class="qty" role="group"
+      aria-label="الكمية، سماعات
+        الاستوديو">
+      <button class="dec"
+        aria-label="واحد أقل"
+        >−</button>
+      <output>1</output>
+      <button class="inc"
+        aria-label="واحد أكثر"
+        >+</button>
+    </div>
+    <button class="remove"
+      aria-label="احذف سماعات
+        الاستوديو">احذف</button>
+  </div>
+</li>
+<li data-id="speaker"
+  data-price="7450" data-qty="2">
+  <div class="row">
+    <svg class="thumb"
+      aria-hidden="true"><use
+      href="#speaker" /></svg>
+    <div class="info">
+      <h3>مكبر صوت لاسلكي</h3>
+      <p class="price">$74.50</p>
+    </div>
+    <div class="qty" role="group"
+      aria-label="الكمية،
+        مكبر صوت لاسلكي">
+      <button class="dec"
+        aria-label="واحد أقل"
+        >−</button>
+      <output>2</output>
+      <button class="inc"
+        aria-label="واحد أكثر"
+        >+</button>
+    </div>
+    <button class="remove"
+      aria-label="احذف مكبر
+        الصوت اللاسلكي">احذف</button>
+  </div>
+</li>
+</template>
+<script src="main.js"></script>
+</body>
+</html>

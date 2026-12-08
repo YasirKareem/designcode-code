@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>studio · Demo</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body data-page="home">
+<header class="top">
+  <a class="logo" href="#home"
+    >studio</a>
+  <div class="menu"
+    data-open="false">
+    <button class="toggle"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="site-nav">
+      <i></i><i></i>
+    </button>
+    <nav id="site-nav"
+      aria-label="Main" inert>
+      <ol>
+        <li><a href="#home"
+          aria-current="page">
+          <b>01</b> Home</a></li>
+        <li><a href="#about">
+          <b>02</b> About</a></li>
+        <li><a href="#work">
+          <b>03</b> Projects</a></li>
+        <li><a href="#contact">
+          <b>04</b> Contact</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="art"
+    aria-hidden="true">
+    <i></i><i></i></div>
+  <section id="home">
+    <h1 tabindex="-1">We design calm,
+      useful things.</h1>
+    <p>A small studio for interfaces,
+      motion and type.</p>
+  </section>
+  <section id="about" hidden>
+    <h1 tabindex="-1">Small team,
+      careful craft.</h1>
+    <p>Three designers who also
+      write the code.</p>
+  </section>
+  <section id="work" hidden>
+    <h1 tabindex="-1">Selected work,
+      2024–2026.</h1>
+    <p>Interfaces for tools people
+      use every day.</p>
+  </section>
+  <section id="contact" hidden>
+    <h1 tabindex="-1">Let’s make
+      something clear.</h1>
+    <p>hello@studio.example —
+      a demo address.</p>
+  </section>
+</main>
+<p class="note">Demo site: all
+  sections are on this page.</p>
+<script src="main.js"></script>
+</body>
+</html>

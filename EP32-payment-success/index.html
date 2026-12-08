@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>DC Pay · Demo</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="pay"
+    data-state="idle">
+    <header class="top">
+      <p class="demo">Demo payment —
+        No real transaction.</p>
+      <label class="sim">
+        <input type="checkbox"
+          id="fail" />
+        Simulate a decline</label>
+    </header>
+    <article class="ticket">
+      <div class="face"
+        aria-hidden="true">
+        <i class="chip"></i>
+        <b class="brand">DC Pay</b>
+        <p class="plan">Studio plan ·
+          1 month</p>
+        <p class="num">•••• 0032</p>
+        <i class="scan"></i>
+      </div>
+      <svg class="check"
+        viewBox="0 0 52 52"
+        aria-hidden="true">
+        <circle cx="26" cy="26"
+          r="23" pathLength="1" />
+        <path d="M15 27l7 7 15-15"
+          pathLength="1" />
+      </svg>
+      <p class="amount" data-flip>
+        $24.00</p>
+      <ul class="rows">
+        <li data-flip>Studio plan
+          <b>$20.00</b></li>
+        <li data-flip>Tax
+          <b>$4.00</b></li>
+        <li data-flip>Ref
+          <b>DC-32-0815</b></li>
+      </ul>
+    </article>
+    <button class="go" data-flip
+      data-busy="Processing…"
+      data-paid="New payment"
+      data-fail="Try again"
+      >Pay $24.00</button>
+    <p class="msg" role="status"
+      data-flip
+      data-busy="Processing demo
+        payment…"
+      data-paid="Demo payment
+        successful."
+      data-fail="Declined (demo).
+        Nothing was charged."></p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

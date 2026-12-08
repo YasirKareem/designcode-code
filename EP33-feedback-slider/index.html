@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>Feedback · Demo</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>How was your
+      experience?</h1>
+    <p class="hint">Demo form:
+      nothing is sent.</p>
+    <svg class="face"
+      viewBox="0 0 200 200"
+      aria-hidden="true">
+      <circle class="head"
+        cx="100" cy="100" r="80" />
+      <path id="brow" class="brow"
+        d="M62 68 L86 68" />
+      <path class="mouth"
+        d="M64 132 Q100 132
+          136 132" />
+      <g class="eyes">
+      <ellipse id="eye" class="eye"
+        cx="76" cy="94"
+        rx="8" ry="8" />
+      <use href="#eye"
+        transform="matrix(-1 0 0
+          1 200 0)" />
+      </g>
+      <!-- mirror: the right brow -->
+      <use href="#brow"
+        transform="matrix(-1 0 0
+          1 200 0)" />
+      <g class="badge">
+        <circle cx="166" cy="34"
+          r="20" />
+        <path
+          d="M156 34l7 7 13-13" />
+      </g>
+    </svg>
+    <p class="word"
+      aria-hidden="true"></p>
+    <label for="rate">Your
+      rating</label>
+    <input id="rate" type="range"
+      min="1" max="5" list="levels"
+      autocomplete="off" />
+    <datalist id="levels">
+      <option value="1"
+        label="Very poor"></option>
+      <option value="2"
+        label="Poor"></option>
+      <option value="3"
+        label="Neutral"></option>
+      <option value="4"
+        label="Good"></option>
+      <option value="5"
+        label="Excellent"></option>
+    </datalist>
+    <button class="send"
+      data-again="Rate again"
+      >Submit feedback</button>
+    <p class="thanks" role="status"
+      data-text="Thanks! You rated:">
+    </p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

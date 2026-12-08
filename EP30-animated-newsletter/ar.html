@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width" />
+  <title>ابقَ على اطّلاع</title>
+  <link rel="stylesheet"
+    href="style.css" />
+</head>
+<body>
+  <main class="card"
+    data-state="idle"
+    data-empty="أدخل بريدك الإلكتروني."
+    data-bad="اكتب بريدًا مثل
+      name@example.com."
+    data-sending="نُغلق الظرف على رسالتك."
+    data-done="أُغلق الظرف. هذه محاكاة:
+      لم يُرسل شيء.">
+    <p class="kicker">النشرة البريدية</p>
+    <h1>ابقَ على اطّلاع</h1>
+    <p class="lead">رسالة هادئة كل أسبوع:
+      أفكار جديدة للواجهات.</p>
+    <div class="env"
+      aria-hidden="true">
+      <i class="pocket"></i>
+      <i class="flap"></i>
+    </div>
+    <form class="form"
+      method="dialog" novalidate>
+      <label for="email">
+        البريد الإلكتروني</label>
+      <input id="email" type="email"
+        required
+        pattern=".+@.+\..+"
+        aria-describedby="hint" />
+      <button>اشترك</button>
+    </form>
+    <p id="hint" class="hint"></p>
+    <div class="done">
+      <p class="ok">أُغلق الظرف. هذه محاكاة:
+        لم يُرسل شيء.</p>
+      <button class="again"
+        type="button">
+        جرّب مجددًا</button>
+    </div>
+    <p class="note">تجريبي: بريدك لا يُرسل
+      ولا يُحفظ.</p>
+  </main>
+  <p class="sr"
+    aria-live="polite"></p>
+  <script src="main.js"></script>
+</body>
+</html>

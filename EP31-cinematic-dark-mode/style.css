@@ -1,0 +1,183 @@
+/* Design&Code · Dark mode */
+* { box-sizing: border-box; }
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  /* the reveal copy covers it */
+  position: relative;
+  margin: 0;
+  font: 15px/1.45 system-ui,
+    "Segoe UI", sans-serif;
+}
+/* The page: same layout in both
+   themes, only colours change */
+.app {
+  position: relative;
+  min-height: 100vh;
+  padding: 16px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+  background: var(--bg);
+  color: var(--text);
+  --line: color-mix(in srgb,
+    var(--text) 12%, transparent);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  margin: 0;
+  color: var(--muted);
+}
+.brand b {
+  margin-inline-end: 6px;
+  color: var(--text);
+  font-size: 18px;
+}
+.stats {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat,
+.chart,
+.feed {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.stat p,
+.chart h2,
+.feed h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.stat b {
+  display: block;
+  font-size: 20px;
+}
+.stat small { color: var(--muted); }
+.bars {
+  height: 110px;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  list-style: none;
+}
+.bars li {
+  flex: 1;
+  min-width: 0;
+  height: var(--v);
+  padding-top: 4px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--accent);
+  /* values stay readable to screen
+     readers, hidden on screen */
+  color: transparent;
+  font-size: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.feed p {
+  margin: 6px 0 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid
+    var(--accent);
+}
+/* The toggle: a sun that turns
+   into a moon (pure CSS) */
+.toggle {
+  /* stays above the reveal */
+  position: relative;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.4s,
+    color 0.4s, border-color 0.4s;
+}
+.ghost .toggle {
+  visibility: hidden;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb,
+      currentColor 25%, transparent);
+  transition: box-shadow 0.4s,
+    background-color 0.4s,
+    rotate 0.4s;
+}
+[aria-pressed="true"] .icon {
+  background: transparent;
+  box-shadow: inset -6px -3px 0 0
+    currentColor;
+  rotate: -30deg;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+/* The copy that reveals the next
+   theme: on top, ignored by AT */
+.ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .app {
+    grid-template-columns:
+      minmax(0, 1.6fr)
+      minmax(0, 1fr);
+    /* room at the edges */
+    padding: 24px 40px;
+  }
+  .top,
+  .stats { grid-column: 1 / -1; }
+}
+
+/* 2. One palette per theme */
+:root,
+[data-theme="light"] {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #5d6676;
+  --accent: #7650e0;
+}
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #151b2e;
+  --text: #f1f5f9;
+  --muted: #aab4c8;
+  --accent: #a78bfa;
+}
+
+/* Less motion: no icon animation */
+@media
+  (prefers-reduced-motion: reduce) {
+  .icon { transition: none; }
+}
